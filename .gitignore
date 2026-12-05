@@ -21,3 +21,8 @@ _firebase-live-sync/
 *.log
 Thumbs.db
 _firebase-live-sync/
+
+# Raw B-roll (kids, private; never commit or deploy)
+docs/broll/
+
+.fuse_hidden*

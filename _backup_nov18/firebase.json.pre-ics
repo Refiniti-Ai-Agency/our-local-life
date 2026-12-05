@@ -1,0 +1,166 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "dist/**",
+      "_firebase-live-sync/**",
+      "_firebase-live/**",
+      "turfflex/**",
+      "tanner-website/**",
+      "our-local-life/**",
+      "our-local-life/**",
+      "scripts/**",
+      "turfflex/**",
+      "tanner-website/**",
+      "docs/**",
+      "**/*.command",
+      "_backup_nov18/**"
+    ],
+    "headers": [
+      {
+        "source": "**/*.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/hub",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/hub/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(js|css)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/dustin",
+        "destination": "/dustin.html"
+      },
+      {
+        "source": "/chris",
+        "destination": "/chris.html"
+      },
+      {
+        "source": "/atma",
+        "destination": "/atma.html"
+      },
+      {
+        "source": "/demaris",
+        "destination": "/demaris.html"
+      },
+      {
+        "source": "/lai",
+        "destination": "/lai.html"
+      },
+      {
+        "source": "/kristina",
+        "destination": "/kristina.html"
+      },
+      {
+        "source": "/tymbrea",
+        "destination": "/tymbrea.html"
+      },
+      {
+        "source": "/hub",
+        "destination": "/hub.html"
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/pages/blog/meet-atma-erice-the-practice-of-presence.html",
+        "destination": "/pages/stories/the-practice-of-presence-inside-atmas-approach-to-healing.html",
+        "type": 301
+      },
+      {
+        "source": "/blog/meet-atma-erice-the-practice-of-presence",
+        "destination": "/pages/stories/the-practice-of-presence-inside-atmas-approach-to-healing.html",
+        "type": 301
+      },
+      {
+        "source": "/pages/blog/meet-dustin-defrates-builder-of-people-places-purpose.html",
+        "destination": "/pages/stories/dustin-defrates-building-people-places-purpose.html",
+        "type": 301
+      },
+      {
+        "source": "/blog/meet-dustin-defrates-builder-of-people-places-purpose",
+        "destination": "/pages/stories/dustin-defrates-building-people-places-purpose.html",
+        "type": 301
+      },
+      {
+        "source": "/pages/blog/meet-lai-lam-intentional-dating-resumate.html",
+        "destination": "/pages/stories/intentional-dating-resumate-lai-lam.html",
+        "type": 301
+      },
+      {
+        "source": "/blog/meet-lai-lam-intentional-dating-resumate",
+        "destination": "/pages/stories/intentional-dating-resumate-lai-lam.html",
+        "type": 301
+      },
+      {
+        "source": "/pages/blog/restoring-the-soil-with-kat-cat.html",
+        "destination": "/pages/stories/restoring-the-soil-with-christina-kat-cat.html",
+        "type": 301
+      },
+      {
+        "source": "/blog/restoring-the-soil-with-kat-cat",
+        "destination": "/pages/stories/restoring-the-soil-with-christina-kat-cat.html",
+        "type": 301
+      },
+      {
+        "source": "/pages/blog/meet-demarius-parker-linking-the-body.html",
+        "destination": "/pages/stories/linking-the-body-demarius-parker.html",
+        "type": 301
+      },
+      {
+        "source": "/blog/meet-demarius-parker-linking-the-body",
+        "destination": "/pages/stories/linking-the-body-demarius-parker.html",
+        "type": 301
+      },
+      {
+        "source": "/pages/blog/meet-chris-wuehr-mind-body-connection.html",
+        "destination": "/pages/stories/meet-chris-wuehr-mind-body-connection.html",
+        "type": 301
+      },
+      {
+        "source": "/blog/meet-chris-wuehr-mind-body-connection",
+        "destination": "/pages/stories/meet-chris-wuehr-mind-body-connection.html",
+        "type": 301
+      }
+    ]
+  }
+}

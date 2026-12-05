@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Earneroo: the free jobs-and-pay app for kids, built by a single dad</title>
+<meta name="description" content="Earneroo is a free app for kids' chores, stars and real pay. Set your own jobs and your own prices. Built by a single dad who needed it, and free for every family.">
+<meta property="og:title" content="Earneroo: built by a single dad who needed it">
+<meta property="og:description" content="Set your own jobs and your own pay. Chores earn stars, real work earns real money. Free for every family, from Our Local Life.">
+<meta property="og:image" content="https://ourlocallife.com/assets/reels/hire-my-kids-05-cover.jpg">
+<meta property="og:url" content="https://earneroo.com">
+<link rel="canonical" href="https://ourlocallife.com/earneroo">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- OLL tracking: Google Analytics, Microsoft Clarity, Meta pixel -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MRDRSZXD"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zffhr8qmbb");</script>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1857720584540294');fbq('track','PageView');</script>
+<!-- /OLL tracking -->
+<style>
+/* VOICE: a dad talking straight, in Our Local Life's calm editorial voice
+   IDEA: the story of a tool built at the kitchen table, laid out like a magazine feature
+   PICTURE: the real reel in a phone frame; the kangaroo mark; a gold star accent
+   COLOUR and TYPE: OLL sand #DED9D5, ink #111111, warm paper; one gold accent; Lora headlines, Inter body
+   LAYOUT: hero → why I built it → how it works → what it does → free, really → playbook → questions → last call */
+:root{--sand:#DED9D5;--ink:#111111;--paper:#f6f3f0;--soft:#5d5853;--line:#cfc8c1;--gold:#c99300}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,18px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
+.brand{font:600 18px Lora,serif;letter-spacing:.04em;text-decoration:none}
+.top .small{font-size:15px;color:var(--soft)}
+.hero{background:var(--sand)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:center;padding-block:clamp(28px,5vw,72px)}
+.kicker{font-size:15px;color:var(--soft);margin:0 0 12px}
+h1{font-size:clamp(38px,5.6vw,64px);line-height:1.03}
+.lede{font-size:19px;max-width:36ch;margin:18px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:14px;background:var(--ink);color:#fff;font:600 18px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn .st{color:var(--gold)}
+.btn.light{background:#fff;color:var(--ink)}
+.under{font-size:14px;color:var(--soft);margin-top:12px}
+.phone{justify-self:center;width:min(300px,78vw);background:#000;border-radius:36px;padding:9px;box-shadow:0 36px 60px -30px rgba(0,0,0,.55)}
+.phone video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:28px;background:#111}
+section{padding-block:clamp(44px,6vw,84px)}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin-bottom:22px}
+.story .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.story p{margin:0 0 16px;max-width:60ch}
+.story .sig{font:italic 500 20px Lora,serif;margin-top:8px}
+.pull{font:500 clamp(24px,3vw,32px)/1.25 Lora,serif;border-left:4px solid var(--gold);padding-left:18px;margin:0;align-self:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.num{font:600 15px Inter,sans-serif;color:var(--gold)}
+.card h3{font-size:22px;margin:6px 0 8px}
+.card p{margin:0;color:var(--soft)}
+.pay{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.pay span{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.feat{background:#fff;border-block:1px solid var(--line)}
+.flist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin:0;padding:0;list-style:none}
+.flist li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px}
+.flist .ic{font-size:26px;line-height:1.3}
+.flist b{display:block;font-size:18px}
+.flist span{color:var(--soft)}
+.free{background:var(--ink);color:#fff}
+.free .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.free p{color:#cfc9c3;margin:0 0 14px}
+.nos{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.nos li{display:flex;gap:12px;align-items:baseline;font-size:19px}
+.nos li::before{content:"✕";color:var(--gold);font-weight:600}
+.book .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;background:var(--sand);border-radius:24px;padding:clamp(22px,4vw,40px)}
+.book h2{margin:0 0 6px;font-size:clamp(24px,3vw,32px)}
+.book p{margin:0;color:var(--soft);max-width:52ch}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font:600 19px Lora,serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:32px}
+.faq summary::after{content:"+";color:var(--gold);font:600 22px Inter,sans-serif}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--soft);max-width:70ch}
+.last{text-align:center}
+.last h2{margin-bottom:10px}
+.last p{color:var(--soft);margin:0 0 24px}
+.fine{font-size:14px;color:var(--soft);padding-block:28px 40px;border-top:1px solid var(--line)}
+.fine p{margin:0 0 8px}
+.costco{background:#fff;border-block:1px solid var(--line)}
+.costco p{max-width:62ch;margin:0 0 14px;color:var(--soft)}
+.costco .kicker{color:var(--gold);font-weight:600}
+.price{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.price div{flex:1 1 220px;border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.price b{display:block;font:600 32px Lora,serif}
+.price span{color:var(--soft);font-size:15px}
+.price .win{background:var(--ink);color:#fff;border-color:var(--ink)}
+.price .win span{color:#cfc9c3}
+@media (max-width:820px){
+ .hero .wrap,.story .wrap,.free .wrap{grid-template-columns:minmax(0,1fr)}
+ .grid3,.flist{grid-template-columns:minmax(0,1fr)}
+ .phone{width:min(260px,70vw)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap top">
+  <a class="brand" href="https://ourlocallife.com">OUR LOCAL LIFE</a>
+  <a class="small" href="/earneroo/app">Open the app</a>
+ </div>
+ <div class="wrap">
+  <div>
+   <p class="kicker">🦘 Earneroo · free, from Our Local Life</p>
+   <h1>Built by a single dad who needed it.</h1>
+   <p class="lede">My boys wanted the extras. I wanted a fair way for them to earn them. Nothing out there let me set my own jobs and my own pay, so I built it. Now it's free for your family too.</p>
+   <a class="btn" id="open-app" href="/earneroo/app"><span class="st">★</span> Open the free app</a>
+   <p class="under">No sign-up needed. Works on any iPad, phone or computer. <a href="/stories/earneroo">Read the story</a></p>
+  </div>
+  <div class="phone"><video src="/assets/reels/hire-my-kids-05.mp4" poster="/assets/reels/hire-my-kids-05-cover.jpg" controls playsinline preload="metadata" aria-label="My son on getting paid for video work"></video></div>
+ </div>
+</header>
+
+<section class="story">
+ <div class="wrap">
+  <p class="pull">The needs are on me. The extras, they earn.</p>
+  <div>
+   <h2>Why I built it</h2>
+   <p>I'm Dustin, and I'm raising two boys. Food, school, clothes, a roof: that's my job, and it's not up for negotiation. Video games, gear, the fun stuff? Those they earn.</p>
+   <p>I tried the chore charts. They only did stars. I tried the allowance apps. They wanted a bank card, a monthly fee, and they still wouldn't let me pay my son $30 an hour for real video work or $25 a month to keep the hot tub clean.</p>
+   <p>So I built Earneroo at my own kitchen table, for my own kids. Chores earn stars. Real jobs pay real money. Everything's written down, so nobody argues about what was done. It worked so well at our house that I made it free for everyone.</p>
+   <p class="sig">— Dustin, Earneroo dad</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>How it works</h2>
+  <div class="grid3">
+   <div class="card"><div class="num">Step 1</div><h3>Set your jobs and pay</h3><p>Make any job and give it any price: stars, a set amount, or by the hour.</p><div class="pay"><span>🛏️ Make bed · 1★</span><span>♨ Hot tub · $25/mo</span><span>🎬 Video · $30/hr</span></div></div>
+   <div class="card"><div class="num">Step 2</div><h3>Kids tap done</h3><p>Big pictures and a speaker on every card, so even kids who can't read yet know what to do.</p></div>
+   <div class="card"><div class="num">Step 3</div><h3>You approve, they earn</h3><p>Check it, type in the hours if it's hourly, and the stars or money land on their balance.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="feat">
+ <div class="wrap">
+  <h2>What it does</h2>
+  <ul class="flist">
+   <li><span class="ic">💵</span><div><b>Your jobs, your prices</b><span>Stars for daily chores, real pay for real work. You decide what anything is worth.</span></div></li>
+   <li><span class="ic">🎁</span><div><b>Stars become rewards</b><span>A star shop with treats you choose, some only once a month, plus a bonus for saving up.</span></div></li>
+   <li><span class="ic">⭐</span><div><b>A daily star message</b><span>Each kid gets one short quote and one small goal every morning, from the faith your family picks.</span></div></li>
+   <li><span class="ic">🔊</span><div><b>Made for little hands</b><span>Big buttons, pictures first, and every card reads itself out loud.</span></div></li>
+   <li><span class="ic">📅</span><div><b>Fits your week</b><span>Show jobs only on the days the kids are with you, and add the events they need to see.</span></div></li>
+   <li><span class="ic">📊</span><div><b>Know what you'll spend</b><span>A monthly estimate shows roughly what each kid could earn, before the month starts.</span></div></li>
+   <li><span class="ic">📱</span><div><b>Every device in sync</b><span>Use it on one tablet with no account, or make a free account to sync the iPad, your phone and the computer.</span></div></li>
+   <li><span class="ic">🔒</span><div><b>Private by default</b><span>Without an account, nothing leaves your device. Grown-up controls sit behind a PIN.</span></div></li>
+  </ul>
+ </div>
+</section>
+
+<section class="free">
+ <div class="wrap">
+  <div>
+   <h2>Free. Really.</h2>
+   <p>I built this for my own family. Sharing it costs me nothing, so it costs you nothing.</p>
+   <p>Earneroo is a gift from Our Local Life, the magazine and podcast about real people in the Valley.</p>
+  </div>
+  <ul class="nos">
+   <li>No ads</li>
+   <li>No subscription</li>
+   <li>No bank card</li>
+   <li>No selling your kids' information</li>
+  </ul>
+ </div>
+</section>
+
+<section class="costco">
+ <div class="wrap">
+  <p class="kicker">A confession</p>
+  <h2>Been to Costco lately?</h2>
+  <p>You've seen it: the family calendar screen by the entrance. $300 for the small one, $500 for the large. I'm a professional Costco impulse buyer, and I wanted it too.</p>
+  <p>Then I realized the iPad my kids already have could do it, and I could do it better: chores, schedules, stars, and real pay for real work. So I built it for my boys first. Now Our Local Life is sharing it with the community, for $0.</p>
+  <div class="price"><div><b>$300–$500</b><span>New screen, cart, receipt</span></div><div class="win"><b>$0</b><span>Earneroo, on the device you already own</span></div></div>
+ </div>
+</section>
+
+<section class="book">
+ <div class="wrap">
+  <div>
+   <h2>Paying your kids for real work?</h2>
+   <p>The IRS has rules that can make it a smart move for parents who own a business. Get the free Hire Your Kids Playbook.</p>
+  </div>
+  <a class="btn" href="/hire-your-kids">Get the free playbook</a>
+ </div>
+</section>
+
+<section class="faq">
+ <div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Is it really free?</summary><p>Yes. No trial, no premium tier, no ads. It's free for every family.</p></details>
+  <details><summary>Do I need to sign up?</summary><p>No. Open it and set up your family in a couple of minutes. If you want the same chart on more than one device, you can make a free account with Google or email.</p></details>
+  <details><summary>Does it work on an iPad?</summary><p>Yes. Open it in Safari, tap Share, then Add to Home Screen, and it opens like an app. It works on phones and computers too.</p></details>
+  <details><summary>Can I pay real money, or is it just stars?</summary><p>Both. Each job can pay stars, a set dollar amount, or an hourly rate. You pay your kids however you already do; Earneroo keeps track of what they've earned.</p></details>
+  <details><summary>What age is it for?</summary><p>Little kids use the pictures and the speaker for daily chores; older kids take on the paying jobs. Each child gets their own colour and their own list.</p></details>
+  <details><summary>How is this different from the family calendar at Costco?</summary><p>Those are great screens, and they run $300 to $500. Earneroo is free and runs on the iPad, phone or computer you already have. It also does something a calendar doesn't: real pay for real work, tracked by the hour or by the job.</p></details>
+  <details><summary>Is this tax advice?</summary><p>No. If you own a business and want to pay your kids for real work, read the playbook and talk to your CPA first.</p></details>
+ </div>
+</section>
+
+<section class="last">
+ <div class="wrap">
+  <h2>Give your kids a path to the extras.</h2>
+  <p>Set it up tonight. It's free.</p>
+  <a class="btn" id="open-app-2" href="/earneroo/app"><span class="st">★</span> Open Earneroo</a>
+ </div>
+</section>
+
+<footer class="wrap fine">
+ <p>🦘 Earneroo by Our Local Life · <a href="https://earneroo.com">Earneroo.com</a> · <a href="/privacy.html">Privacy</a> · <a href="https://ourlocallife.com">ourlocallife.com</a></p>
+ <p>Earneroo tracks what kids earn; it doesn't move money. Not tax or legal advice.</p>
+</footer>
+
+<script>
+{
+ const tag=()=>{try{window.gtag&&gtag('event','open_app',{app:'earneroo',from:'landing'})}catch(x){}try{window.fbq&&fbq('trackCustom','OpenEarneroo')}catch(x){}};
+ document.getElementById('open-app').addEventListener('click',tag);
+ document.getElementById('open-app-2').addEventListener('click',tag);
+}
+</script>
+</body>
+</html>

@@ -48,6 +48,7 @@ def nav_for(rel_path: str) -> str:
         ('href="about.html"', f'href="{prefix}about.html"'),
         ('href="curated-stories.html"', f'href="{prefix}curated-stories.html"'),
         ('href="hub.html"', f'href="{prefix}hub.html"'),
+        ('href="astrology/index.html"', f'href="{prefix}astrology/index.html"'),
         ('href="featured-entrepreneur.html"', f'href="{prefix}featured-entrepreneur.html"'),
         ('href="pages/podcast/index.html"', f'href="{podcast}"'),
     ]

@@ -6,6 +6,7 @@
   const cfg = () => window.OLL_GHL_CONFIG || {};
 
   function detectFormType(form) {
+    if (form.dataset && form.dataset.formType) return form.dataset.formType;
     if (form.id === "course-optin-form") return "focus_course";
     if (form.closest("#subscribe-modal")) return "newsletter_subscribe";
     const names = new Set(
@@ -101,6 +102,30 @@
     }
   }
 
+
+  // --- OLL spam guard: honeypot + minimum fill time + dotted-gmail bot pattern ---
+  const OLL_LOADED_AT = Date.now();
+  function addHoneypots() {
+    document.querySelectorAll("form").forEach((f) => {
+      if (f.querySelector('[name="company_website"]')) return;
+      const hp = document.createElement("input");
+      hp.type = "text"; hp.name = "company_website"; hp.tabIndex = -1; hp.autocomplete = "off";
+      hp.setAttribute("aria-hidden", "true");
+      hp.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
+      f.appendChild(hp);
+    });
+  }
+  document.addEventListener("DOMContentLoaded", addHoneypots); addHoneypots();
+  function looksLikeBot(form, payload) {
+    const hp = form.querySelector('[name="company_website"]');
+    if (hp && hp.value) return true;
+    if (Date.now() - OLL_LOADED_AT < 3000) return true;
+    const local = (payload.email || "").split("@")[0] || "";
+    if ((local.match(/\./g) || []).length >= 4) return true;
+    if (/@.*@/.test(payload.email) || /\.com[a-z]/i.test(payload.email)) return true;
+    return false;
+  }
+
   async function sendToGhl(payload) {
     const url = (cfg().webhookUrl || "").trim();
     if (!url) {
@@ -135,13 +160,28 @@
       "story_comment",
       "podcast_guest",
       "focus_course",
+      "conversation_request",
+      "connection_request",
+      "playbook_download",
+      "earneroo_signup",
     ];
     if (!known.includes(formType)) return;
 
     event.preventDefault();
     event.stopPropagation();
 
+    if (form.dataset.formType && !form.checkValidity()) {
+      setStatus(form, form.dataset.invalid || "Please fill in the required fields and check the consent box.", true);
+      const bad = form.querySelector(":invalid"); if (bad) bad.focus();
+      return;
+    }
+
     const payload = collectPayload(form, formType);
+    if (looksLikeBot(form, payload)) {
+      setStatus(form, "Thanks! You’re on the list — we’ll be in touch.", false);
+      form.reset();
+      return;
+    }
     if (!payload.email) {
       setStatus(form, "Please enter a valid email.", true);
       return;
@@ -152,8 +192,9 @@
 
     try {
       await sendToGhl(payload);
-      setStatus(form, "Thanks! You’re on the list — we’ll be in touch.", false);
+      setStatus(form, form.dataset.success || "Thanks! You’re on the list — we’ll be in touch.", false);
       form.reset();
+      try { document.dispatchEvent(new CustomEvent("oll:form-sent", { detail: { formType: formType } })); } catch (e) {}
 
       // Focus course: keep existing redirect behavior after successful send
       if (formType === "focus_course") {

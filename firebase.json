@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "our-local-life",
     "public": ".",
     "ignore": [
       "firebase.json",
@@ -15,9 +16,23 @@
       "scripts/**",
       "turfflex/**",
       "tanner-website/**",
-      "docs/**"
+      "docs/**",
+      "**/*.command",
+      "_backup_nov18/**",
+      "functions/**",
+      "firestore.rules",
+      "firebase-debug.log"
     ],
     "headers": [
+      {
+        "source": "/astrology{,/**}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
       {
         "source": "**/*.html",
         "headers": [
@@ -46,7 +61,7 @@
         ]
       },
       {
-        "source": "/assets/**",
+        "source": "**/*.@(js|css)",
         "headers": [
           {
             "key": "Cache-Control",
@@ -55,22 +70,101 @@
         ]
       },
       {
-        "source": "**/*.@(js|css)",
+        "source": "**/*.@(mp4|mov|webm|jpg|jpeg|png|webp|gif|svg|pdf)",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "no-cache, max-age=0, must-revalidate"
+            "value": "public, max-age=3600"
           }
         ]
       }
     ],
     "rewrites": [
       {
+        "source": "/api/ics",
+        "function": {
+          "functionId": "icsProxy",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/dustin",
+        "destination": "/dustin.html"
+      },
+      {
+        "source": "/chris",
+        "destination": "/chris.html"
+      },
+      {
+        "source": "/atma",
+        "destination": "/atma.html"
+      },
+      {
+        "source": "/demaris",
+        "destination": "/demaris.html"
+      },
+      {
+        "source": "/lai",
+        "destination": "/lai.html"
+      },
+      {
+        "source": "/kristina",
+        "destination": "/kristina.html"
+      },
+      {
+        "source": "/tymbrea",
+        "destination": "/tymbrea.html"
+      },
+      {
         "source": "/hub",
         "destination": "/hub.html"
+      },
+      {
+        "source": "/earneroo/signup",
+        "destination": "/earneroo/signup/index.html"
+      },
+      {
+        "source": "/stories/earneroo",
+        "destination": "/pages/stories/earneroo-a-single-dads-necessity.html"
+      },
+      {
+        "source": "/earneroo/app",
+        "destination": "/earneroo/app/index.html"
+      },
+      {
+        "source": "/earneroo",
+        "destination": "/earneroo/index.html"
+      },
+      {
+        "source": "/hire-your-kids",
+        "destination": "/hire-your-kids/index.html"
+      },
+      {
+        "source": "/astrology",
+        "destination": "/astrology/index.html"
       }
     ],
     "redirects": [
+      {
+        "source": "/earnaroo",
+        "destination": "/earneroo",
+        "type": 301
+      },
+      {
+        "source": "/earnaroo/**",
+        "destination": "/earneroo",
+        "type": 301
+      },
+      {
+        "source": "/home-star-team",
+        "destination": "/earneroo/app",
+        "type": 301
+      },
+      {
+        "source": "/home-star-team/**",
+        "destination": "/earneroo/app",
+        "type": 301
+      },
       {
         "source": "/pages/blog/meet-atma-erice-the-practice-of-presence.html",
         "destination": "/pages/stories/the-practice-of-presence-inside-atmas-approach-to-healing.html",
@@ -132,5 +226,19 @@
         "type": 301
       }
     ]
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "*.log"
+      ]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules"
   }
 }

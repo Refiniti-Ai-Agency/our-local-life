@@ -1,0 +1,49 @@
+// Earneroo — calendar link proxy.
+// Fetches a family's private Google / iCloud / Outlook calendar feed (.ics)
+// so the app can read it in the browser. Nothing is stored or logged.
+const { onRequest } = require("firebase-functions/v2/https");
+
+const ALLOWED = [
+  /^calendar\.google\.com$/,
+  /^(p\d+-)?caldav\.icloud\.com$/,
+  /^p\d+-calendars\.icloud\.com$/,
+  /^outlook\.office365\.com$/,
+  /^outlook\.live\.com$/,
+];
+const MAX_BYTES = 2 * 1024 * 1024;
+
+exports.icsProxy = onRequest(
+  { region: "us-central1", memory: "256MiB", timeoutSeconds: 20, maxInstances: 5 },
+  async (req, res) => {
+    res.set("Cache-Control", "private, no-store");
+    res.set("Referrer-Policy", "no-referrer");
+    if (req.method !== "GET") return res.status(405).send("GET only");
+    let raw = String(req.query.url || "").trim();
+    if (!raw) return res.status(400).send("Missing calendar link");
+    raw = raw.replace(/^webcals?:\/\//i, "https://");
+    let u;
+    try { u = new URL(raw); } catch { return res.status(400).send("That doesn't look like a link"); }
+    if (u.protocol !== "https:" || !ALLOWED.some((r) => r.test(u.hostname))) {
+      return res.status(400).send("Use a Google, iPhone (iCloud) or Outlook calendar link");
+    }
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 15000);
+      const r = await fetch(u.toString(), { redirect: "follow", signal: ctrl.signal, headers: { "User-Agent": "Earneroo/1.0" } });
+      clearTimeout(t);
+      if (!r.ok) return res.status(502).send("The calendar said no (" + r.status + "). Check the link.");
+      const finalHost = new URL(r.url).hostname;
+      if (!ALLOWED.some((x) => x.test(finalHost)) && !/\.(googleusercontent|google|icloud|apple)\.com$/.test(finalHost)) {
+        return res.status(400).send("Unexpected redirect");
+      }
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length > MAX_BYTES) return res.status(413).send("Calendar is too big");
+      const text = buf.toString("utf8");
+      if (!text.includes("BEGIN:VCALENDAR")) return res.status(422).send("That link isn't a calendar feed");
+      res.set("Content-Type", "text/calendar; charset=utf-8");
+      return res.status(200).send(text);
+    } catch (e) {
+      return res.status(504).send("Couldn't reach the calendar. Try again.");
+    }
+  }
+);

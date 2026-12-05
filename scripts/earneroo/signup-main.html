@@ -1,0 +1,48 @@
+<main id="main-content" class="md:ml-24 pt-0">
+      <section class="min-h-screen bg-oll-sand-light dark:bg-[#1a1a1a] text-oll-dark dark:text-white pt-24 md:pt-16 pb-16">
+        <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <span class="text-xs uppercase tracking-[0.4em] opacity-60">🦘 Earneroo · Free from Our Local Life</span>
+            <h1 class="font-serif text-4xl md:text-5xl leading-tight mt-6">Get Earneroo free for your family.</h1>
+            <p class="text-lg opacity-80 mt-6 leading-relaxed">The app a single dad built out of necessity. Set your own jobs and your own pay. Chores earn stars, real work earns real money.</p>
+            <ul class="mt-8 space-y-3 text-sm">
+              <li class="flex gap-3"><span class="text-[#c99300]">★</span><span>Free forever. No ads, no subscription, no bank card.</span></li>
+              <li class="flex gap-3"><span class="text-[#c99300]">★</span><span>Works on the iPad, phone or computer you already own. No $500 screen required.</span></li>
+              <li class="flex gap-3"><span class="text-[#c99300]">★</span><span>Plus the free <a class="underline" href="/hire-your-kids">Hire Your Kids Playbook</a>.</span></li>
+            </ul>
+            <p class="text-sm opacity-60 mt-8"><a class="underline" href="/stories/earneroo">Read the story behind it</a></p>
+          </div>
+          <div class="bg-white dark:bg-oll-dark rounded-[28px] p-8 md:p-10 shadow-float border border-oll-dark/10 dark:border-white/10">
+            <h2 class="font-serif text-2xl mb-2">Sign up free</h2>
+            <p class="text-sm opacity-60 mb-6">Sign up and we'll take you straight to Earneroo.com to get started.</p>
+            <form id="earneroo-signup" data-form-type="earneroo_signup" data-success="You're in! Taking you to Earneroo..." data-invalid="Please add your name and email, and check the box." class="space-y-5">
+              <label class="block text-xs uppercase tracking-widest opacity-70">First name
+                <input type="text" name="firstName" autocomplete="given-name" required class="mt-2 w-full border-b border-gray-300 dark:border-white/20 p-2 bg-transparent text-base normal-case tracking-normal focus:outline-none focus:border-oll-dark dark:focus:border-white">
+              </label>
+              <label class="block text-xs uppercase tracking-widest opacity-70">Email
+                <input type="email" name="email" autocomplete="email" required class="mt-2 w-full border-b border-gray-300 dark:border-white/20 p-2 bg-transparent text-base normal-case tracking-normal focus:outline-none focus:border-oll-dark dark:focus:border-white">
+              </label>
+              <label class="block text-xs uppercase tracking-widest opacity-70">How many kids?
+                <select name="kids" class="mt-2 w-full border-b border-gray-300 dark:border-white/20 p-2 bg-transparent text-base normal-case tracking-normal focus:outline-none">
+                  <option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4+</option>
+                </select>
+              </label>
+              <input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+              <input type="hidden" name="lead_magnet" value="Earneroo signup">
+              <label class="flex gap-3 text-sm opacity-80 leading-relaxed"><input type="checkbox" name="consent" value="yes" required class="mt-1 shrink-0"> <span>Send me Earneroo tips and occasional emails from Our Local Life. I'm a parent or guardian, 18 or older. Unsubscribe anytime.</span></label>
+              <button type="submit" class="w-full bg-oll-dark dark:bg-white text-white dark:text-oll-dark py-4 rounded-full uppercase tracking-widest text-xs font-bold">Get Earneroo free</button>
+              <p data-ghl-status="1" class="text-sm text-center" aria-live="polite"></p>
+            </form>
+            <p class="text-xs opacity-60 mt-6 text-center">Already signed up? <a class="underline" href="https://earneroo.com">Go to Earneroo.com</a></p>
+          </div>
+        </div>
+      </section>
+      <script>
+        document.addEventListener('oll:form-sent', function (e) {
+          if (!e.detail || e.detail.formType !== 'earneroo_signup') return;
+          try { window.fbq && fbq('track', 'CompleteRegistration', { content_name: 'Earneroo' }); } catch (x) {}
+          try { window.gtag && gtag('event', 'sign_up', { method: 'earneroo' }); } catch (x) {}
+          setTimeout(function () { window.location.href = '/earneroo'; }, 1200);
+        });
+      </script>
+    </main>

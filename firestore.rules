@@ -1,0 +1,47 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Earneroo: each family's chart, readable and writable only by that parent account
+    match /families/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['data', 'at', 'v'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() < 900000;
+    }
+    // Parenting-tips consent record (one per account)
+    match /optins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'optIn', 'at', 'text', 'source'])
+        && request.resource.data.optIn is bool;
+    }
+    // Beta feedback: anyone can send a note; nobody can read them from the app
+    match /feedback/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['text', 'at', 'email', 'kids', 'src'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 2000;
+    }
+    // Astrology Corner: each person's own profile; readings and server fields are written only by the server
+    match /astro_users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'birth', 'chart', 'faiths', 'dailyEmail', 'newsletter', 'tz', 'createdAt', 'updatedAt', 'traitVotes', 'voice']);
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'birth', 'chart', 'faiths', 'dailyEmail', 'newsletter', 'tz', 'createdAt', 'updatedAt', 'hlContactId', 'lastEmail', 'traitVotes', 'voice', 'lastSeen'])
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['hlContactId', 'lastEmail', 'lastSeen']);
+      match /{sub}/{doc} {
+        allow read: if request.auth != null && request.auth.uid == uid;
+        allow write: if false;
+      }
+    }
+    match /astro_feedback/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'date', 'useful', 'at'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.useful is bool;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

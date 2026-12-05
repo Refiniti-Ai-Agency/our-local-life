@@ -1,0 +1,160 @@
+const window = {};
+/* Daily inspiration by tradition. Christian verses are quoted from the
+   World English Bible (public domain). Every other line is retold in plain
+   words, keeping the original meaning, and is labeled that way in the app. */
+window.FAITH_SRC = {
+  j: [
+    {text:'You are not required to finish the work, but you are not free to walk away from it either.', src:'Pirkei Avot 2:16', focus:'Do your part today and let that be enough.'},
+    {text:'If I am not for myself, who will be? If I am only for myself, what am I? And if not now, when?', src:'Hillel, Pirkei Avot 1:14', focus:'Care for yourself and someone else today.'},
+    {text:'Love your neighbor as yourself.', src:'Leviticus 19:18', focus:'Give someone the patience you want for yourself.'},
+    {text:'Who is wise? The one who learns from everyone.', src:'Pirkei Avot 4:1', focus:'Learn one thing from someone unexpected.'},
+    {text:'Who is rich? The one who is happy with what they have.', src:'Pirkei Avot 4:1', focus:'Name three things that are already enough.'},
+    {text:'Weeping may stay for the night, but joy comes in the morning.', src:'Psalm 30:5', focus:'Let a hard feeling be temporary.'},
+    {text:'Greet every person with a cheerful face.', src:'Pirkei Avot 1:15', focus:'Lead with warmth in your first conversation.'},
+    {text:'The whole world is a very narrow bridge, and the main thing is not to be afraid.', src:'Rebbe Nachman of Breslov', focus:'Take one step you have been afraid of.'},
+    {text:'Saving one life is like saving a whole world.', src:'Mishnah Sanhedrin 4:5', focus:'Small kindness counts more than you think.'},
+    {text:'Do justice, love mercy, and walk humbly with your God.', src:'Micah 6:8', focus:'Choose fair, kind and humble in one decision.'},
+  ],
+  m: [
+    {text:'With hardship comes ease.', src:'Qur’an 94:5–6', focus:'Look for the ease that is already here.'},
+    {text:'God does not burden a soul beyond what it can bear.', src:'Qur’an 2:286', focus:'You can carry today. Just today.'},
+    {text:'Speak to people with kindness.', src:'Qur’an 2:83', focus:'Soften one sentence before you say it.'},
+    {text:'Remember Me, and I will remember you.', src:'Qur’an 2:152', focus:'Pause for one minute of remembrance or prayer.'},
+    {text:'Truly, in the remembrance of God, hearts find rest.', src:'Qur’an 13:28', focus:'Rest your heart before you rest your phone.'},
+    {text:'The best of you are those who are best to their families.', src:'Hadith (Tirmidhi)', focus:'Give your best self to someone at home.'},
+    {text:'A smile for your brother or sister is charity.', src:'Hadith (Tirmidhi)', focus:'Smile at someone on purpose.'},
+    {text:'Tie your camel, then trust God.', src:'Hadith (Tirmidhi)', focus:'Do the practical step, then let go.'},
+    {text:'God does not change the condition of a people until they change what is in themselves.', src:'Qur’an 13:11', focus:'Change one small thing inside your control.'},
+    {text:'Be in this world as if you were a stranger or a traveler.', src:'Hadith (Bukhari)', focus:'Hold things lightly today.'},
+  ],
+  n: [
+    {text:'You have a right to your work, but not to its results. Do the work without clinging to the outcome.', src:'Bhagavad Gita 2:47', focus:'Do one thing well and release the result.'},
+    {text:'The mind can be your friend or your enemy. Lift yourself up by your own mind.', src:'Bhagavad Gita 6:5', focus:'Talk to yourself like a friend today.'},
+    {text:'Steady in success and failure, that steadiness is yoga.', src:'Bhagavad Gita 2:48', focus:'Stay even, whatever the day brings.'},
+    {text:'Lead me from the unreal to the real, from darkness to light.', src:'Brihadaranyaka Upanishad 1.3.28', focus:'Choose what is real over what is loud.'},
+    {text:'Better to do your own path imperfectly than someone else’s perfectly.', src:'Bhagavad Gita 3:35', focus:'Stop comparing. Walk your own path.'},
+    {text:'The same light lives in every being.', src:'Bhagavad Gita 6:29', focus:'See the good in someone who annoys you.'},
+    {text:'As a person’s desire is, so is their will; as their will is, so is their action.', src:'Brihadaranyaka Upanishad 4.4.5', focus:'Notice what you truly want today.'},
+    {text:'You are what you believe yourself to be.', src:'Bhagavad Gita 17:3', focus:'Pick one kinder belief about yourself.'},
+  ],
+  b: [
+    {text:'We are shaped by our thoughts. When the mind is pure, joy follows like a shadow.', src:'The Buddha, Dhammapada 1–2', focus:'Catch one unkind thought and let it pass.'},
+    {text:'Hatred never ends through hatred. It ends through love.', src:'Dhammapada 5', focus:'Answer friction with calm.'},
+    {text:'Drop by drop, the water pot is filled.', src:'Dhammapada 122', focus:'One small good action is enough today.'},
+    {text:'Better than a thousand empty words is one word that brings peace.', src:'Dhammapada 100', focus:'Say less and mean it.'},
+    {text:'You yourself, as much as anyone, deserve your love and kindness.', src:'Buddhist teaching (Samyutta Nikaya 3.8)', focus:'Offer yourself one act of care.'},
+    {text:'Do not dwell in the past or dream of the future. Bring the mind to this moment.', src:'Bhaddekaratta Sutta', focus:'Take three slow breaths, here.'},
+    {text:'Health is the greatest gift, contentment the greatest wealth.', src:'Dhammapada 204', focus:'Care for your body in one simple way.'},
+    {text:'Make an island of yourself, a refuge of your own.', src:'Mahaparinibbana Sutta', focus:'Find a quiet corner for five minutes.'},
+  ],
+  k: [
+    {text:'Truth is high, but higher still is truthful living.', src:'Guru Nanak, Sri Rag', focus:'Let your actions match your words today.'},
+    {text:'There is one Creator, and the Creator’s light is in everyone.', src:'Mool Mantar (paraphrased)', focus:'Treat everyone today as equal in worth.'},
+    {text:'Sweetness and humility are the essence of all virtue.', src:'Guru Nanak, Asa di Var', focus:'Be gentle in a moment you would rush.'},
+    {text:'Earn honestly, share with others, and remember the One.', src:'Guru Nanak’s three pillars', focus:'Share something, even small.'},
+    {text:'Through the Name, there is rising spirit; in Your will, may all be well.', src:'Ardas (Chardi Kala)', focus:'Keep your spirit high, whatever happens.'},
+    {text:'Do not call anyone bad. Look within first.', src:'Guru Granth Sahib (paraphrased)', focus:'Before judging, check yourself.'},
+  ],
+  r: [
+    {text:'The wound is the place where the light enters you.', src:'Rumi (paraphrased)', focus:'Let a hard place teach you something.'},
+    {text:'What you seek is seeking you.', src:'Rumi (paraphrased)', focus:'Take one step toward what you want.'},
+    {text:'Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.', src:'Rumi (paraphrased)', focus:'Change one thing in yourself, not someone else.'},
+    {text:'Be grateful for whoever comes, because each has been sent as a guide.', src:'Rumi, The Guest House (paraphrased)', focus:'Welcome today’s feelings as guests.'},
+    {text:'Set your life on fire. Seek those who fan your flames.', src:'Rumi (paraphrased)', focus:'Spend time with someone who lifts you.'},
+    {text:'Silence is the language of God; all else is poor translation.', src:'Rumi (paraphrased)', focus:'Give yourself five quiet minutes.'},
+  ],
+  h: [
+    {text:'A journey of a thousand miles begins with a single step.', src:'Lao Tzu, Tao Te Ching 64', focus:'Take the first small step.'},
+    {text:'Nature does not hurry, yet everything is accomplished.', src:'Lao Tzu (paraphrased)', focus:'Slow down one thing on purpose.'},
+    {text:'Knowing others is intelligence. Knowing yourself is true wisdom.', src:'Tao Te Ching 33', focus:'Notice what you are actually feeling.'},
+    {text:'It does not matter how slowly you go, as long as you do not stop.', src:'Confucius (paraphrased)', focus:'Keep going, gently.'},
+    {text:'Water is soft, yet it wears down stone.', src:'Tao Te Ching 78', focus:'Soft and steady beats hard and loud.'},
+    {text:'When I let go of what I am, I become what I might be.', src:'Lao Tzu (paraphrased)', focus:'Release one old label about yourself.'},
+  ],
+  s: [
+    {text:'You have power over your mind, not outside events. Realize this, and you will find strength.', src:'Marcus Aurelius, Meditations (paraphrased)', focus:'Spend energy only on what you control.'},
+    {text:'We suffer more in imagination than in reality.', src:'Seneca, Letters 13', focus:'Name one worry that has not happened.'},
+    {text:'It is not things that upset us, but our view of things.', src:'Epictetus, Enchiridion 5', focus:'Try one new way of seeing a problem.'},
+    {text:'Waste no more time arguing about what a good person should be. Be one.', src:'Marcus Aurelius, Meditations 10.16', focus:'Do one good thing without announcing it.'},
+    {text:'While we wait for life, life passes.', src:'Seneca, Letters 1 (paraphrased)', focus:'Do today what you keep saving for later.'},
+    {text:'First say to yourself what you would be, then do what you have to do.', src:'Epictetus, Discourses 3.23', focus:'Decide who you want to be today.'},
+    {text:'The happiness of your life depends on the quality of your thoughts.', src:'Marcus Aurelius, Meditations 5.16 (paraphrased)', focus:'Feed your mind something good.'},
+    {text:'Dwell on the beauty of life. Watch the stars, and see yourself running with them.', src:'Marcus Aurelius, Meditations 7.47 (paraphrased)', focus:'Step outside tonight and look up.'},
+    {text:'If it is not right, do not do it; if it is not true, do not say it.', src:'Marcus Aurelius, Meditations 12.17', focus:'Let one thing go unsaid today.'},
+    {text:'What stands in the way becomes the way.', src:'Marcus Aurelius, Meditations 5.20 (paraphrased)', focus:'Treat today’s obstacle as the next step.'},
+    {text:'Very little is needed to make a happy life; it is all within yourself, in your way of thinking.', src:'Marcus Aurelius, Meditations 7.67 (paraphrased)', focus:'Notice what you already have.'},
+    {text:'Begin at once to live, and count each separate day as a separate life.', src:'Seneca, Letters 101', focus:'Treat today as a whole life of its own.'},
+    {text:'It is not that we have a short time to live, but that we waste a lot of it.', src:'Seneca, On the Shortness of Life 1 (paraphrased)', focus:'Cut one thing that wastes your time.'},
+    {text:'Wherever there is a human being, there is an opportunity for a kindness.', src:'Seneca, On the Happy Life 24 (paraphrased)', focus:'Find one person to be kind to.'},
+    {text:'How long are you going to wait before you demand the best for yourself?', src:'Epictetus, Enchiridion 51 (paraphrased)', focus:'Stop waiting on one thing.'},
+    {text:'Don’t explain your philosophy. Embody it.', src:'Epictetus, Enchiridion 46 (paraphrased)', focus:'Show it instead of saying it.'},
+  ],
+  w: [
+    {text:'The fault, dear Brutus, is not in our stars, but in ourselves.', src:'William Shakespeare, Julius Caesar', focus:'Own one choice instead of blaming the timing.', verbatim:true},
+    {text:'This above all: to thine own self be true.', src:'William Shakespeare, Hamlet', focus:'Say one honest thing you have been holding back.', verbatim:true},
+    {text:'We know what we are, but know not what we may be.', src:'William Shakespeare, Hamlet', focus:'Try one thing the old you would skip.', verbatim:true},
+    {text:'The unexamined life is not worth living.', src:'Socrates, in Plato’s Apology', focus:'Ask yourself one hard question today.'},
+    {text:'Know thyself.', src:'Inscription at the Temple of Apollo, Delphi', focus:'Notice what you reach for when you are stressed.'},
+    {text:'No one ever steps in the same river twice.', src:'Heraclitus (paraphrased)', focus:'Let today be different from yesterday.'},
+    {text:'Well begun is half done.', src:'Greek proverb, quoted by Aristotle', focus:'Start the thing. Just the first part.'},
+    {text:'We are what we repeatedly do. Excellence, then, is not an act, but a habit.', src:'Will Durant, The Story of Philosophy, on Aristotle', focus:'Pick one small habit and do it today.', verbatim:true},
+    {text:'Real knowledge is to know the extent of one’s ignorance.', src:'Confucius, Analects (paraphrased)', focus:'Ask instead of assuming.'},
+    {text:'Trust thyself: every heart vibrates to that iron string.', src:'Ralph Waldo Emerson, Self-Reliance', focus:'Follow your gut on one small decision.', verbatim:true},
+    {text:'Nothing great was ever achieved without enthusiasm.', src:'Ralph Waldo Emerson, Circles', focus:'Put your whole heart into one thing.', verbatim:true},
+    {text:'Write it on your heart that every day is the best day in the year.', src:'Ralph Waldo Emerson, Society and Solitude', focus:'Find what is good about today.', verbatim:true},
+    {text:'I went to the woods because I wished to live deliberately.', src:'Henry David Thoreau, Walden', focus:'Do one thing on purpose, not on autopilot.', verbatim:true},
+    {text:'Our life is frittered away by detail. Simplify, simplify.', src:'Henry David Thoreau, Walden', focus:'Drop one thing from your list.', verbatim:true},
+    {text:'Well done is better than well said.', src:'Benjamin Franklin, Poor Richard’s Almanack', focus:'Do it instead of talking about it.', verbatim:true},
+    {text:'Lost time is never found again.', src:'Benjamin Franklin, Poor Richard’s Almanack', focus:'Spend one hour on what matters most.', verbatim:true},
+    {text:'Do what you can, with what you have, where you are.', src:'Theodore Roosevelt, An Autobiography', focus:'Start with what is in front of you.', verbatim:true},
+    {text:'It is not the critic who counts.', src:'Theodore Roosevelt, Citizenship in a Republic', focus:'Let go of one opinion that is not yours to carry.', verbatim:true},
+    {text:'Optimism is the faith that leads to achievement.', src:'Helen Keller, Optimism', focus:'Expect something good and act like it.', verbatim:true},
+    {text:'I am large, I contain multitudes.', src:'Walt Whitman, Song of Myself', focus:'Make room for the part of you that surprises you.', verbatim:true},
+    {text:'Work is love made visible.', src:'Kahlil Gibran, The Prophet', focus:'Do your work today as an act of care.', verbatim:true},
+    {text:'“Hope” is the thing with feathers that perches in the soul.', src:'Emily Dickinson', focus:'Name one thing you are hopeful about.', verbatim:true},
+    {text:'Knowing is not enough; we must apply.', src:'Johann Wolfgang von Goethe (paraphrased)', focus:'Use one thing you already know.'},
+    {text:'Everyone thinks of changing the world, but no one thinks of changing himself.', src:'Leo Tolstoy (paraphrased)', focus:'Change one thing in yourself first.'},
+    {text:'All of humanity’s problems stem from our inability to sit quietly in a room alone.', src:'Blaise Pascal, Pensées (paraphrased)', focus:'Sit still for five minutes. No phone.'},
+  ],
+};
+window.FAITHS = {
+  all:['All faiths',['c','j','m','n','b','k','r','h','s','w']],
+  christian:['Christian',['c']], jewish:['Jewish',['j']], muslim:['Muslim',['m']],
+  hindu:['Hindu',['n']], buddhist:['Buddhist',['b']], sikh:['Sikh',['k']], stoic:['Stoic',['s']], wisdom:['Great minds',['w']],
+  spiritual:['Spiritual',['r','h','w']], agnostic:['Agnostic',['s','b','h','w']], none:['No religion',['s','h','w']],
+};
+window.FAITH_LABEL = {c:'Christian',j:'Jewish',m:'Muslim',n:'Hindu',b:'Buddhist',k:'Sikh',r:'Sufi',h:'Taoist & Eastern wisdom',s:'Stoic',w:'Great minds'};
+
+/* Christian verses (World English Bible) */
+/* Daily lenses for The Intentional Reset. People choose which ones they want.
+   Faith: World English Bible (public domain).
+   Psychology: ideas paraphrased in plain language, credited to the thinker.
+   Astrology: today's Moon sign and phase, computed live with astronomy-engine
+   (the same library Earneroo uses), offered as reflection, not prediction. */
+window.FAITH_SRC.c_web = (function(){ const o = {
+  faith: [
+    {ref:'Psalm 46:10', text:'Be still, and know that I am God.', reflect:'Choose five quiet minutes instead of filling the silence.'},
+    {ref:'Matthew 11:28', text:'Come to me, all you who labor and are heavily burdened, and I will give you rest.', reflect:'Rest is allowed. Choose it on purpose today.'},
+    {ref:'Lamentations 3:22–23', text:'It is because of Yahweh’s loving kindnesses that we are not consumed, because his compassion doesn’t fail. They are new every morning. Great is your faithfulness.', reflect:'Yesterday doesn’t get the last word. Today is new.'},
+    {ref:'Proverbs 3:5–6', text:'Trust in Yahweh with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.', reflect:'You don’t have to have it all figured out to take the next small step.'},
+    {ref:'Philippians 4:6–7', text:'In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.', reflect:'Trade one worry for one honest prayer today.'},
+    {ref:'Matthew 6:34', text:'Therefore don’t be anxious for tomorrow, for tomorrow will be anxious for itself. Each day’s own evil is sufficient.', reflect:'Just today. Just the one thing.'},
+    {ref:'Isaiah 40:31', text:'But those who wait for Yahweh will renew their strength. They will mount up with wings like eagles. They will run, and not be weary. They will walk, and not faint.', reflect:'Strength can come back slowly. Let it.'},
+    {ref:'2 Timothy 1:7', text:'For God didn’t give us a spirit of fear, but of power, love, and self-control.', reflect:'Choose the brave, kind version of today.'},
+    {ref:'Romans 12:2', text:'Don’t be conformed to this world, but be transformed by the renewing of your mind, so that you may prove what is the good, well-pleasing, and perfect will of God.', reflect:'What you feed your mind matters. Choose one better input today.'},
+    {ref:'Galatians 6:9', text:'Let’s not be weary in doing good, for we will reap in due season if we don’t give up.', reflect:'Small faithful choices add up, even when you can’t see it yet.'},
+    {ref:'Psalm 118:24', text:'This is the day that Yahweh has made. We will rejoice and be glad in it!', reflect:'Find one ordinary thing to be glad about today.'},
+    {ref:'1 Peter 5:7', text:'casting all your worries on him, because he cares for you.', reflect:'Write the worry down, then set it down.'},
+    {ref:'Isaiah 41:10', text:'Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness.', reflect:'You’re not doing today alone.'},
+    {ref:'Joshua 1:9', text:'Haven’t I commanded you? Be strong and courageous. Don’t be afraid. Don’t be dismayed, for Yahweh your God is with you wherever you go.', reflect:'Do the thing you’ve been putting off, scared is fine.'},
+    {ref:'Micah 6:8', text:'He has shown you, O man, what is good. What does Yahweh require of you, but to act justly, to love mercy, and to walk humbly with your God?', reflect:'Choose one act of kindness instead of one scroll.'},
+    {ref:'Colossians 3:23', text:'And whatever you do, work heartily, as for the Lord, and not for men,', reflect:'Do today’s small thing with your whole heart, not for anyone’s approval.'},
+    {ref:'John 14:27', text:'Peace I leave with you. My peace I give to you; not as the world gives, I give to you. Don’t let your heart be troubled, neither let it be fearful.', reflect:'Choose peace over the urge to keep up.'},
+    {ref:'Psalm 23:1', text:'Yahweh is my shepherd: I shall lack nothing.', reflect:'Notice what you already have before reaching for more.'},
+    {ref:'Ecclesiastes 3:1', text:'For everything there is a season, and a time for every purpose under heaven:', reflect:'This season of your life is allowed to look like this.'},
+    {ref:'Psalm 139:14', text:'I will give thanks to you, for I am fearfully and wonderfully made. Your works are wonderful. My soul knows that very well.', reflect:'Speak to yourself like someone wonderfully made.'},
+    {ref:'2 Corinthians 12:9', text:'He has said to me, “My grace is sufficient for you, for my power is made perfect in weakness.”', reflect:'The tiny version counts. Grace covers the rest.'},
+  ]}; return o.faith; })();
+window.FAITH_SRC.c = window.FAITH_SRC.c_web.map(v => ({text: v.text, src: v.ref + ' (World English Bible)', focus: v.reflect, verbatim: true}));
+delete window.FAITH_SRC.c_web;
+if (typeof module !== 'undefined') module.exports = {FAITH_SRC: window.FAITH_SRC, FAITHS: window.FAITHS, FAITH_LABEL: window.FAITH_LABEL};
